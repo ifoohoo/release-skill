@@ -37,7 +37,7 @@ description: "Discoverable entry point for release-skill: dependency and environ
 
 治理诊断只运行 `release-skill` 自身的只读检查，不调用目标 Skill、业务脚本、构建、钩子或发布动作；`prepare`、`verify`、`release-finish` 不充当静态治理入口。当用户要求实际接入或发布时，将已有授权带入对应原业务入口，各入口继续严格执行各自的确认、副作用披露与状态机规则。
 
-## 0.11.0 能力与证据边界
+## 0.11.1 能力与证据边界
 
 - **四类工程材料边界**：项目配置区分公开正式资源（`publicFiles`：`sourceScope`、`from`、`to`、`mode`）、必需运行文件（`requiredPublicFiles`，须被同单元 `publicFiles[].to` 精确覆盖）、私有正式设计稿与非正式运行记录。公开不等于正式；私有内容由 `forbiddenPaths` 与 `forbiddenContentPatterns` 拦截，严禁写入 `publicFiles`。npm 载荷由 `package.json.files`、入口静态闭包与映射共同约束；`delivery.include` / `delivery.exclude` 只选宿主，不剔除必需运行文件。详见 [项目配置规范](https://github.com/ifoohoo/release-skill/blob/release-skill-v0.10.5/references/02-project-config.md) 与 `release-prepare`。
 - **接入与工作流路由**：首次 `release-setup` 遇已有配置（`ALREADY_CONFIGURED` / `CONFIG_EXISTS`）绝不覆盖；增量调整先跑 `route`，纯配置走 `prepare --workflow config`，代码或混合改动走完整流程。底层绑定 Foundation 0.39.2 精确版本，单向核验 `--audit-conclusion` 与 `--eval-conclusion`（默认最低准入等级 `B`）。`REQUIRED_PUBLIC_FILE_MISSING` 仅由 `setup --assess-adoption` 报告，普通 `assess` 与 `prepare` 保持原生错误码（`PUBLIC_FILE_MISSING` / `CONFIG_INVALID`）。

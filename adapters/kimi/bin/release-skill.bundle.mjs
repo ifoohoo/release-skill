@@ -9,9 +9,9 @@ const __bundlePkgRoot = __bundleResolve(__bundleDirname(__bundleFileURLToPath(im
 // Provide a real require() for CJS packages bundled into ESM (e.g. yaml, ajv).
 const __bundleRealRequire = __bundleCreateRequire(import.meta.url);
 // Package identity injected at build time — closure-independent --version probe.
-const __bundlePkg = Object.freeze({"name":"release-skill","version":"0.11.0"});
+const __bundlePkg = Object.freeze({"name":"release-skill","version":"0.11.1"});
 // Build-time source digest for the BUNDLE_STALE freshness gate (see above).
-const __bundleSourceDigest = "8eb23fc8492bb27322d8777591bc07e9ec426e6a07b6b1abe9111f127f56882e";
+const __bundleSourceDigest = "137ba0e25a76ff5a07111a7b10488d076421baa4038d69bdce3c740721644c59";
 
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -67696,7 +67696,7 @@ function deriveBaselineAdvances(plan) {
   for (const unit of plan?.units ?? []) {
     const baseline = unit?.previousPublicBaseline;
     if (!baseline || baseline.mode !== "bound") continue;
-    const action = (plan?.externalActions ?? []).find((a) => a?.type === "push-snapshot" && a?.parameters?.publicRepo === unit.publicRepo);
+    const action = (plan?.externalActions ?? []).find((a) => a?.type === "push-snapshot" && (a?.unitId ? a.unitId === unit.id : a?.parameters?.publicRepo === unit.publicRepo));
     const { commit, tree, manifestDigest } = action?.parameters ?? {};
     if (!SHA_RE.test(commit ?? "") || !SHA_RE.test(tree ?? "") || !DIGEST_RE.test(manifestDigest ?? "")) {
       continue;
@@ -143465,7 +143465,7 @@ async function isProvenPreAuthorityFailure(runDir, runName, { strictHistory = fa
   const legacyValid = summary && summary.status === "FAILED" && validLegacyError(summary.error) && typeof summary.error.message === "string" && legacyInputFailure.test(summary.error.message) && !legacyUnsafeFailure.test(summary.error.message) && (summary.recoveryActionCode === void 0 || summary.recoveryActionCode === "RETRY_COMMAND") && summary.runPath === void 0 && summary.finalRunDigest === void 0 && summary.latestStatePath === void 0 && summary.checkpointStatuses === void 0 && Array.isArray(events) && events.length >= 2 && events.every((event, index) => validLegacyEvent(event, legacyRunId) && event.sequence === index + 1) && legacyTerminal.phase === "publish" && legacyTerminal.status === "failed" && validLegacyError(legacyTerminal.error) && legacyTerminal.error.code === summary.error.code && events.slice(0, -1).filter((event) => event.status === "failed").every((event) => event.phase === "safety-gate" && legacyPreAuthorityGates.has(event.gate) && validLegacyError(event.error)) && !events.some((event) => event.phase === "global-preflight-arbitration" && event.status !== "pre-observe") && !events.slice(0, -1).some((event) => event.phase === "publish" || /checkpoint|execute|postpublish/i.test(event.phase) || Object.hasOwn(event, "prePersistedRunPath") || Object.hasOwn(event, "checkpointCount") || Object.hasOwn(event, "checkpointStatuses"));
   if (legacyValid) return !strictHistory && await hasNoState(runDir);
   const producerVersion = summary?.producer?.version;
-  const historical = ["0.9.3", "0.9.14", "0.9.17", "0.9.33", "0.9.37", "0.9.38", "0.10.0", "0.10.1", "0.10.2", "0.10.3", "0.10.4", "0.10.5"].includes(producerVersion);
+  const historical = ["0.9.3", "0.9.14", "0.9.17", "0.9.33", "0.9.37", "0.9.38", "0.10.0", "0.10.1", "0.10.2", "0.10.3", "0.10.4", "0.10.5", "0.11.0"].includes(producerVersion);
   if (!historical && producerVersion !== resolveProducerVersion()) return false;
   const sameProducer = /* @__PURE__ */ __name((value) => value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 2 && value.name === "release-skill" && value.version === producerVersion, "sameProducer");
   const envelopeKeys = /* @__PURE__ */ new Set([
@@ -143530,7 +143530,7 @@ async function hasNoState(runDir) {
   return true;
 }
 function closedPublishPrefix(events, summary, version2) {
-  const auditedCurrentPrefix = ["0.9.38", "0.10.0", "0.10.1", "0.10.2", "0.10.3", "0.10.4", "0.10.5"].includes(version2) || version2 === resolveProducerVersion();
+  const auditedCurrentPrefix = ["0.9.38", "0.10.0", "0.10.1", "0.10.2", "0.10.3", "0.10.4", "0.10.5", "0.11.0"].includes(version2) || version2 === resolveProducerVersion();
   let i = 0;
   const take = /* @__PURE__ */ __name((phase, status, gate2) => {
     const e = events[i];

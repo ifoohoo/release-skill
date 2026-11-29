@@ -1,5 +1,25 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.11.1 locale=en baseline=sha256:195bf78fab96980c02fccfbc0dde6c0db144c34289efe27e4f14b2aac17e4320 -->
+## [0.11.1] - 2026-11-29
+
+0.11.1 fixes multi-unit same-repository baseline advancement so each release unit binds its own push-snapshot commit, tree, and manifestDigest, and standardizes parent workspace Chinese governance documentation. Foundation dependencies remain pinned to 0.39.2. This description is not evidence of publication, real-host acceptance, consumer installation verification, or independent acceptance.
+
+### Security
+
+- Preserved deterministic baseline-advance action isolation across multi-branch units sharing one public repository. The inherited Skill Family Hub remains the unified marketplace; GitHub Git Data API with compare-and-swap binds updates to the observed branch head, and partial publication is never rolled back or force-pushed.
+
+### Fixed
+
+- Fixed deriveBaselineAdvances to match push-snapshot actions by unitId before falling back to publicRepo, preventing multi-branch release units sharing one public repository from overwriting each other's previousPublicBaseline commit and tree.
+- Standardized parent workspace AGENTS.md, README.md, and artifact catalog prose in clear Chinese while preserving bilingual public documentation parity.
+
+### Upgrade Notes
+
+Run prepare with 0.11.1 to create a new candidate and provide a new test result file. Preserve previous candidates, results, approvals and run records; do not edit their writerVersion. The release-skill standalone marketplace is deprecated; use ifoohoo/skill-family-hub with plugin id release-skill@skill-family-hub instead. The unified marketplace does not replace GitHub Release or npm distribution.
+<!-- release-skill:changelog:end version=0.11.1 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.11.0 locale=en baseline=sha256:c10f46073c1181ec633a12ac5cf442f2adac750193fec47a1996af0b569fd58c -->
 ## [0.11.0] - 2026-11-28
 

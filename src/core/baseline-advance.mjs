@@ -47,7 +47,7 @@ export function deriveBaselineAdvances(plan) {
 
     const action = (plan?.externalActions ?? []).find((a) => (
       a?.type === 'push-snapshot'
-      && a?.parameters?.publicRepo === unit.publicRepo
+      && (a?.unitId ? a.unitId === unit.id : a?.parameters?.publicRepo === unit.publicRepo)
     ));
     const { commit, tree, manifestDigest } = action?.parameters ?? {};
 
