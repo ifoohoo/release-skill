@@ -404,8 +404,11 @@ const CURSOR_PREAMBLE = CODEX_PREAMBLE.replaceAll('Codex', 'Cursor').replace(
 );
 
 const ANTIGRAVITY_PREAMBLE = CODEX_PREAMBLE.replaceAll('Codex', 'Antigravity').replace(
+  '> **Antigravity 安装入口解析协议**：',
+  '> **Antigravity 安装入口解析协议（适用于 Antigravity `AGY` 与 DeepSeek Harness `DSH` 等独立技能目录宿主）**：',
+).replace(
   '> 令 `RELEASE_SKILL_ENTRY',
-  '> 校验 `PLUGIN_ROOT/plugin.json` 是根内的普通文件，且名称为 `release-skill`；清单缺失或不一致时停止。Antigravity 不保证注入插件根变量。\n> 令 `RELEASE_SKILL_ENTRY',
+  '> 校验 `PLUGIN_ROOT/plugin.json` 是根内的普通文件，且名称为 `release-skill`；清单缺失或不一致时停止。Antigravity（`AGY`）与 DeepSeek Harness（`DSH`）等独立技能目录宿主均不保证注入插件根变量，统一从 `SKILL_FILE` 经 `realpath` 向上两级定位 `PLUGIN_ROOT`。\n> 令 `RELEASE_SKILL_ENTRY',
 );
 
 /**

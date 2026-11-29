@@ -1,6 +1,6 @@
 ---
 name: release-assess
-description: "Read-only release governance diagnosis: adoption, project readiness, and explicit historical record verification"
+description: "只读发布治理诊断：检查接入状态、评估项目发布就绪度，并核对显式给出的历史发布记录"
 ---
 
 > **Kimi Code 安装入口解析协议**：Kimi Code 官方技能契约提供正文占位符 `${KIMI_SKILL_DIR}`，宿主在向 Agent 发送正文前会将其展开为当前 `SKILL.md` 所在目录的绝对路径。必须把展开后的字面量作为当前技能目录的唯一权威输入，记为 `SKILL_DIR`。

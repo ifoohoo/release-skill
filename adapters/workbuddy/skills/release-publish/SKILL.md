@@ -32,7 +32,7 @@ description: "从已批准的生产计划发布冻结 Git branch/tag、npm tarba
 
 接收已有冻结计划时沿原合同执行，不回头追加接入义务。仅当本入口转入新一轮生产准备时，才按 `release-prepare` 同一完整流程核对 `testIntake`：若缺失，则说明缺项并默认推动 `skill-family-test:skill-family-test-plan`，再在授权范围内调用 `skill-family-test:skill-family-test-run`，由 TEST 组织检查并交回结果。跳过须先明确征询，再依据本轮适用且范围匹配的明确同意决定。沉默、拒绝、仅普通发布预授权、旧轮次、其他项目、版本或范围不匹配均不可跳过。本轮匹配答复可复用。不得把跳过写成测试已达标，也不得用跳过清除已声明的适用要求。只读、非生产准备不新增接入义务。直接非交互 CLI 仍接受可选 `testIntake`，不新增选择参数。答复与适用范围记入既有任务或执行计划。未完成接入且无有效跳过时，不进入新一轮正式 prepare。
 
-决策表链接：参见 [`release-help`](../release-help/SKILL.md) 的 Routing Suggestions 章节。
+决策表链接：参见 [`release-help`](../release-help/SKILL.md) 的 治理诊断分流 与 专用工作流路由 章节。
 
 ## 触发
 

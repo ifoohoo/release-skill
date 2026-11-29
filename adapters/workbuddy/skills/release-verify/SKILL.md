@@ -1,6 +1,6 @@
 ---
 name: release-verify
-description: Post-publish verification including remote state recheck, exact npm installation smoke, and consumer plugin install verification
+description: "发布后终态核验：重检远端实际状态、执行精确版本 npm 隔离安装烟雾测试，并完成消费者插件隔离安装验证"
 ---
 
 # release-verify

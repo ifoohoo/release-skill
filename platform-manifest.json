@@ -2,11 +2,11 @@
   "schemaVersion": "1.0.0",
   "platformId": "release-skill",
   "platformName": "release-skill Plugin Platform",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "logicalRoot": "skills-src/",
-  "logicalRootDigest": "f5898370dc93d9e049da639c82daa0e428736bd3f8cd4b248c96ef08959560c6",
-  "projectionDigest": "c52928210aabd8c5cbb84891e341cf3be5a635d0012f62581e43c8f7b752ae69",
-  "projectionId": "release-skill:platform:0.11.1",
+  "logicalRootDigest": "e2413e9d2f202e4b377cf3483400c3563db9ae0eb653e55155c22ed72ef0664d",
+  "projectionDigest": "3140a695b0acd8ebce2e28aec184de3c4d5121fe59fa095604991a902579843c",
+  "projectionId": "release-skill:platform:0.11.2",
   "manifestRequired": true,
   "projectionSources": {
     "skills-src-root": {

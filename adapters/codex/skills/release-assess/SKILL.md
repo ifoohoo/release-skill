@@ -1,6 +1,6 @@
 ---
 name: release-assess
-description: "Read-only release governance diagnosis: adoption, project readiness, and explicit historical record verification"
+description: "只读发布治理诊断：检查接入状态、评估项目发布就绪度，并核对显式给出的历史发布记录"
 ---
 
 > **Codex 安装入口解析协议**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。

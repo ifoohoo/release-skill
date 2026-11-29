@@ -19,7 +19,7 @@ description: 校验本地发布配置、文档新鲜度、快照构建、泄漏�
 
 ## 职责与边界
 
-`release-prepare` 负责运行项目声明的开发钩子、生成公开快照、执行隐私与密钥泄漏扫描，并原子冻结不可变发布计划（`plans/<planDigest>.json`）。`prepare` 自身绝不调用远端发布适配器，只向 `.release-skill/` 写入本地发布制品。
+`release-prepare` 负责运行项目声明的开发钩子、生成公开快照、执行隐私与密钥泄漏扫描，并原子冻结不可变发布计划（`plans/<planDigest>.json`）。`prepare` 自身绝不调用远端发布适配器，只向 `.release-skill` 写入本地发布制品。
 
 - **多单元范围冻结**：多发布单元项目在计划冻结前可重复传入 `--unit <id>` 选择本轮发布单元；未传入时默认纳入全部单元。显式选择只跳过延期单元的快照与动作生成，全项目配置校验、派生制品新鲜度门禁和顶层钩子仍完整执行。计划一旦冻结，`plan.units` 即为唯一范围事实源，后续 `publish`、`reconcile`、`verify` 与 `distribute` 不再接受单元重选。
 - **增量钩子缓存（Hook cache v2）**：仅对显式声明 `cacheable: true` 且 `cacheInputs` 命中文件指纹、可执行文件身份与环境白名单完全一致的成功钩子复用结果；裸 `PATH`、`PATHEXT`、Windows、缓存过期、损坏记录或 Foundation 观察不可用时一律退回完整冷执行，不改变计划、批准与发布权威。
@@ -32,7 +32,7 @@ description: 校验本地发布配置、文档新鲜度、快照构建、泄漏�
 
 **测试方法接入选择（`testIntake`）**：在新一轮生产准备启动前，先核对项目是否已配置 `testIntake`（要求文件路径、结果文件路径及可调用入口），按不同分支分别处理：
 
-- **默认接入与方法解析**：若 `testIntake` 缺失，P0 默认推动调用公开 `skill-family-test`（0.2.0+）的 `skill-family-test:skill-family-test-plan`，随后在授权范围内调用 `skill-family-test:skill-family-test-run` 组织检查并交回结果。`codex` 与 `claude-code` 宿主的 P1 路径按 [发布测试方法选择](#发布测试方法选择)，经 `agent-method-registry`（0.2.0 v1）解析并校验所选提供方；解析或校验失败时立即停止依赖调用，不静默回退至默认入口。
+- **默认接入与方法解析**：若 `testIntake` 缺失，P0 默认推动调用公开 `skill-family-test`（0.2.0+）的 `skill-family-test:skill-family-test-plan`，随后在授权范围内调用 `skill-family-test:skill-family-test-run` 组织检查并交回结果。`codex`、`claude-code`、`antigravity` 与 `deepseek-harness`（`dsh`）等已接入宿主的 P1 路径按 [发布测试方法选择](#发布测试方法选择)，经 `agent-method-registry`（0.2.0 v1）解析并校验所选提供方；解析或校验失败时立即停止依赖调用，不静默回退至默认入口。
 - **未完成接线的阻断规则**：接线尚未完成且无本轮有效跳过同意时，生产准备保持待处理状态，不得沿未接入路径静默继续；仅完成插件安装或入口运行结束，不等于测试核收已达标。
 - **显式跳过的有效条件**：需要跳过接入时，必须先通过真实交互入口向维护者说明接入目的与跳过风险，仅在取得**本轮适用且范围匹配的明确同意**后方可跳过（本轮匹配答复可复用，无需重复征询，并记入当前任务或执行计划）。沉默、拒绝、仅普通发布预授权，以及旧轮次、其他项目、版本或范围不匹配的答复均不可充当跳过依据；不得把跳过写成测试已达标，也不会清除已声明的适用要求。
 - **不追加接入义务的场景**：已冻结计划后续的 `approve`、`publish`、`reconcile` 与 `verify` 不回头追加接入义务；只读诊断或非生产 `prepare` 不新增接入义务；直接调用非交互 CLI 仍按可选 `testIntake` 处理，不新增选择参数、同意 Schema、执行器或额外审批机制。
@@ -67,7 +67,7 @@ description: 校验本地发布配置、文档新鲜度、快照构建、泄漏�
    - 只有项目合同给出合法值且本轮已经授权修正时，才修正后续命令环境；随后复跑同一廉价检查。没有值或授权时停在 `NEEDS_INPUT`。
    - 项目没有廉价入口时，说明尚未验证的前提，再由正式 Hook 的实际结果裁决。不得临时编写检查脚本或把 assess 当成环境值检查。
 6. 外部生成入口承担责任时，在授权写集内运行一次该入口，再运行一次项目指定的聚焦检查。build Hook 承担责任时跳过本步，留给 prepare 执行；不得先手工调用同一生成流程。
-7. 新一轮生产准备启动前完成接入选择：核对 `testIntake`。P0 缺失则默认推动 `skill-family-test:skill-family-test-plan`，再在授权范围内调用 `skill-family-test:skill-family-test-run`；codex 和 claude-code 的 P1 按 `#发布测试方法选择` 使用 Registry 严格查询、解析并验证所选 plan/run 后调用，禁用、坏覆盖、缺入口或歧义不回落。接线未完成且没有有效跳过同意时，未接入生产准备保持待处理，不进入下一步正式 prepare。跳过仅在先明确征询、再取得本轮适用且范围匹配的明确同意后才可决定；本轮匹配答复可复用。已接入时由 TEST 组织检查，原领域职责方判读结果；CLI 仅在确认后继续。
+7. 新一轮生产准备启动前完成接入选择：核对 `testIntake`。P0 缺失则默认推动 `skill-family-test:skill-family-test-plan`，再在授权范围内调用 `skill-family-test:skill-family-test-run`；`codex`、`claude-code`、`antigravity` 与 `deepseek-harness`（`dsh`）等已接入宿主的 P1 路径按 `#发布测试方法选择` 使用 Registry 严格查询、解析并验证所选 plan/run 后调用，禁用、坏覆盖、缺入口或歧义不回落。接线未完成且没有有效跳过同意时，未接入生产准备保持待处理，不进入下一步正式 prepare。跳过仅在先明确征询、再取得本轮适用且范围匹配的明确同意后才可决定；本轮匹配答复可复用。已接入时由 TEST 组织检查，原领域职责方判读结果；CLI 仅在确认后继续。
 8. 普通路径不额外运行手动完整测试或 `hooks validate`。直接运行 `${CLI} prepare --root <path> --offline --json`，由 prepare 执行已声明 Hook 和完整验证；用户已明确选择范围时，为每个单元追加一个 `--unit <id>`。用户明确要求独立完整验收时保留该要求，即使正式 prepare 会再次运行完整 Hook。
 9. 检查 CLI 结构化状态。`NEEDS_INPUT` 且带 `candidatePath` 时停在该候选：报告退出码 13、候选路径和 `subjectDigest`，不读取 `planPath`，不进入批准。只有 exit code 0 且状态为 `PREPARED` 时，才读取返回的不可变 `planPath=plans/<planDigest>.json`，再从该文件读取 `status`、`units` 和 `externalActions`。build Hook 承担生成时，还要从 Hook 输出及 evidence 确认完整依赖链和聚焦检查各执行一次。聚焦检查通过、Hook 通过和 `PREPARED` 是不同结果，不得互相代替。
 10. 读取命令返回的不可变 `planPath` 对应计划，按其中实际存在的 `units`、`externalActions`、`waivers` 和 `postPublish` 整理人可读批准摘要。版本、公开仓库、分支策略、branch/tag、npm 与 GitHub Release 目标、全部外部动作、例外，以及需要独立 checkpoint 批准的 postPublish hook，只展示计划里已经写下的值；没有的字段保持缺失，不猜测。prepare 成功时返回不可变 `planPath`、`planDigest` 等字段，批准摘要来自该计划文件。`planDigest` 仅作为内部绑定字段，不要求用户复制或确认。后续 approve/publish 只能使用该 immutable planPath，等待确认后再 approve。计划批准不包含受限 postPublish hook 的 checkpoint 批准。
@@ -94,7 +94,7 @@ prepare 后若人工继续修改 README 或任何源文件，应保留修改并�
 
 ## 发布测试方法选择
 
-P0 保留 release-prepare 原默认 TEST 接入与明确跳过同意。codex 和 claude-code 的 P1 路径改用 Registry 0.2.0 v1 选择提供方，不把 P0 直接默认作为索引或验证失败的回退；其他宿主保持原合同，不扩大 P1 承诺。
+P0 保留 release-prepare 原默认 TEST 接入与明确跳过同意。`codex`、`claude-code`、`antigravity` 与 `deepseek-harness`（`dsh`）等已接入宿主的 P1 路径改用 Registry 0.2.0 v1 选择提供方，不把 P0 直接默认作为索引或验证失败的回退；未在注册表接入的宿主保持原合同，不扩大 P1 承诺。
 
 读取项目现有采用记录与 `agent-methods/project.yaml` 的 entries、overrides、disabled。无覆盖时只明确采用用户所选 TEST 公开包的 `agent-methods/catalog.yaml`，不自动加入其他已安装目录。ACA 与 release 必须引用同一原选择记录；effective-index 是派生缓存，不是用户意图来源。
 

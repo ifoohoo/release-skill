@@ -1,6 +1,6 @@
 ---
 name: release-config
-description: "Config-only workflow profile: route confirms config-only diff, assess with schema validation, prepare --workflow config (code-class gates trimmed), workflowDecision records publish path (public bytes unchanged → no publish path; changed → lightchain prepare→approve→publish→verify)"
+description: "仅配置变更工作流：经 route 确认纯配置差异后执行 Schema 校验与 prepare --workflow config（裁剪代码类门禁），按 workflowDecision 记录发布路径（公开字节未变则无发布路径；变化或不可判定走 approve → publish → verify）"
 ---
 
 > **Kimi Code 安装入口解析协议**：Kimi Code 官方技能契约提供正文占位符 `${KIMI_SKILL_DIR}`，宿主在向 Agent 发送正文前会将其展开为当前 `SKILL.md` 所在目录的绝对路径。必须把展开后的字面量作为当前技能目录的唯一权威输入，记为 `SKILL_DIR`。

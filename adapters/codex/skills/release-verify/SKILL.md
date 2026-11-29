@@ -1,6 +1,6 @@
 ---
 name: release-verify
-description: Post-publish verification including remote state recheck, exact npm installation smoke, and consumer plugin install verification
+description: "发布后终态核验：重检远端实际状态、执行精确版本 npm 隔离安装烟雾测试，并完成消费者插件隔离安装验证"
 ---
 
 > **Codex 安装入口解析协议**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。

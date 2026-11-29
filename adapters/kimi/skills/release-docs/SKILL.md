@@ -1,6 +1,6 @@
 ---
 name: release-docs
-description: "Docs-only workflow profile: route confirms docs-only diff, style-guard gates (check-style.mjs file paths), render-public-site --check drift scan, docs refresh rehearsal → binder write, prepare --workflow docs (code-class gates trimmed), approve/publish/verify with consumer-verify preserved"
+description: "仅文档变更工作流：经 route 确认纯文档差异后执行 style-guard 检查与站点渲染漂移扫描，先演练再写入文档刷新，运行 prepare --workflow docs（裁剪代码类门禁）并完成 approve → publish → verify"
 ---
 
 > **Kimi Code 安装入口解析协议**：Kimi Code 官方技能契约提供正文占位符 `${KIMI_SKILL_DIR}`，宿主在向 Agent 发送正文前会将其展开为当前 `SKILL.md` 所在目录的绝对路径。必须把展开后的字面量作为当前技能目录的唯一权威输入，记为 `SKILL_DIR`。
@@ -14,7 +14,7 @@ description: "Docs-only workflow profile: route confirms docs-only diff, style-g
 
 ## 触发
 
-用户发起纯文档变更的发布流程，涉及 `docs/public/site/`、`README*`、`CHANGELOG`、`release-notes/` 等文件的修改，且无代码、配置或 marketplace 变更。
+用户发起纯文档变更的发布流程，涉及 `docs/public/site`、`README*`、`CHANGELOG`、`release-notes` 等文件的修改，且无代码、配置或 marketplace 变更。
 
 ## 当前状态
 

@@ -1,6 +1,6 @@
 ---
 name: release-assess
-description: "Read-only release governance diagnosis: adoption, project readiness, and explicit historical record verification"
+description: "只读发布治理诊断：检查接入状态、评估项目发布就绪度，并核对显式给出的历史发布记录"
 ---
 
 # release-assess

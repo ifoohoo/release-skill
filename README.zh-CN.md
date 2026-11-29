@@ -2,7 +2,7 @@
 
 [English](README.md) · 安装指南：[中文](INSTALL.zh-CN.md) / [English](INSTALL.md)
 
-<!-- release-skill:release-version: 0.11.1 -->
+<!-- release-skill:release-version: 0.11.2 -->
 面向 Claude Code、CodeBuddy、WorkBuddy、Codex 和 Kimi Code 的发布准备工具，完整保留人工维护的文件内容。
 
 release-skill 帮助维护者回答三个问题：准备发布什么、还有哪些检查未通过、最终发布的内容是什么。它不重新生成、也不回写项目源文件。`prepare` 把每个配置的公开文件复制到隔离快照并验证字节——先冻结并供人工审阅，再从同一份冻结产物发布。`setup` 只显示确定性的 `compactSummary` 审阅视图，完整报告保留在临时会话目录中。
@@ -12,26 +12,26 @@ release-skill 帮助维护者回答三个问题：准备发布什么、还有哪
 发布单元是独立配置版本、公开文件和分发目标的发布对象。发布计划是供批准前审阅的记录，将目标版本、冻结产物和拟执行的外部动作关联起来；详见[人工审阅与批准步骤](#release-plan-review)。
 
 <!-- release-skill:managed:start id=latest-release -->
-**0.11.1** (2026-11-29)
+**0.11.2** (2026-11-30)
 
-0.11.1 修复同仓库多发布单元自动推进前序公开基线时的动作匹配逻辑，确保每个发布单元精确写回各自 push-snapshot 的提交、树与清单摘要，并统一重整父工作区中文协作规范与制品目录说明；Foundation 三包保持锁定 0.39.2。本版本不代表已经发布、完成真实宿主验收、完成消费者安装验证或通过独立验收。
+0.11.2 完成全部 11 份 SKILL.md 的中文说明与四问结构对齐、将 release-prepare 的 P1 方法选择扩展至 Antigravity（AGY）与 DeepSeek Harness（DSH）等多宿主，更新 adapters/antigravity 入口解析协议以同时覆盖 AGY 与 DSH，并补齐 Stage 4 制品图谱与测试方案自举；Foundation 三包保持锁定 0.39.2。本版本不代表已经发布、完成真实宿主验收、完成消费者安装验证或通过独立验收。
 
 **安全**
 
-- 保持同仓库多分支发布单元之间的基线推进动作隔离；继续沿用 Skill Family Hub 统一市场机制，通过 GitHub Git Data API 执行比较后写入（compare-and-swap）绑定已观察分支头，部分发布不回滚、不覆盖。
+- 继续保持全宿主投影中的 `realpath` 路径包含检查、`lstat` 非符号链接普通文件核验与 Foundation 0.39.2 资源闭包绑定；继续沿用 Skill Family Hub 统一市场机制，通过 GitHub Git Data API 执行比较后写入（compare-and-swap）绑定已观察分支头，部分发布不回滚、不覆盖。
 
-**修复**
+**变更**
 
-- 修复 `deriveBaselineAdvances` 在同一 `publicRepo` 下存在多个分支发布单元时误取首个 `push-snapshot` 动作的问题，改为优先按 `unitId` 精确匹配，防止跨分支覆盖 `previousPublicBaseline` 的提交与树哈希。
-- 统一重整父工作区 `AGENTS.md`、`README.md` 与 `artifacts/README.md` 中文表达，保持中英文公开说明文档的契约标记与安全边界完全一致。
+- 将其余 7 份技能的 frontmatter `description` 统一为自然中文，补齐全部 11 份技能的四问信号，并将 `release-prepare` 的 P1 方法选择说明扩展覆盖 `codex`、`claude-code`、`antigravity` 与 `deepseek-harness`（`dsh`）等已接入宿主。
+- 更新 `adapters/antigravity` 生成的 `SKILL.md` 入口解析协议前导声明，明确支持 Antigravity（`AGY`）与 DeepSeek Harness（`DSH`）等独立技能目录宿主通过 `SKILL_FILE` 执行 `realpath` 向上两级定位 `PLUGIN_ROOT`。
 
 **升级说明**
 
-升级至 0.11.1 后，请用新版本重新运行 `prepare` 生成候选，并由测试验收职责方提供对应测试结果文件。原有候选、结果、批准及运行记录原样保留，不得手工改写 `writerVersion`。原独立的 `release-skill` 市场已弃用，统一市场为 ifoohoo/skill-family-hub，插件标识为 release-skill@skill-family-hub；统一市场不取代 GitHub Release 或 npm 发布渠道。
+升级至 0.11.2 后，请用新版本重新运行 `prepare` 生成候选，并由测试验收职责方提供对应测试结果文件。原有候选、结果、批准及运行记录原样保留，不得手工改写 `writerVersion`。原独立的 `release-skill` 市场已弃用，统一市场为 ifoohoo/skill-family-hub，插件标识为 release-skill@skill-family-hub；统一市场不取代 GitHub Release 或 npm 发布渠道。
 <!-- release-skill:managed:end id=latest-release -->
 
 <!-- release-skill:capability:external-write-boundary -->
-> **当前边界：** v0.11.1 的能力范围与验证边界见本 README，具体版本的发布状态与消费者安装验证结果以对应发布记录为准。
+> **当前边界：** v0.11.2 的能力范围与验证边界见本 README，具体版本的发布状态与消费者安装验证结果以对应发布记录为准。
 > v0.4.1 是更早的已发布里程碑（v0.2.2 曾处于已发布状态，后因平台验证收敛修复而更新）。
 > v0.1.1 已完成 GitHub 与 npm 的真实生产发布，是首次生产验证的历史里程碑。
 > 该版本还从冻结 Git ref 完成精确 npm 安装及 Claude/Codex 消费者安装验证。
@@ -45,7 +45,7 @@ release-skill 帮助维护者回答三个问题：准备发布什么、还有哪
 > 远端唯一性检查在 `publish` 全局预检执行。
 
 <!-- release-skill:capability:safe-first-command -->
-> **生产路径自 v0.1.1 里程碑起已完成真实生产验证；v0.11.1 的发布、消费者安装验证和独立验收状态须由该版本的发布记录及验证结果确认。**
+> **生产路径自 v0.1.1 里程碑起已完成真实生产验证；v0.11.2 的发布、消费者安装验证和独立验收状态须由该版本的发布记录及验证结果确认。**
 > npm 安装的 CLI 是受支持的用户入口；源码 checkout 保留为开发/贡献者路径。
 >
 > **第一条命令：**

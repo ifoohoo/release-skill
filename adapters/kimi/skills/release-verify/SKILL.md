@@ -1,6 +1,6 @@
 ---
 name: release-verify
-description: Post-publish verification including remote state recheck, exact npm installation smoke, and consumer plugin install verification
+description: "发布后终态核验：重检远端实际状态、执行精确版本 npm 隔离安装烟雾测试，并完成消费者插件隔离安装验证"
 ---
 
 > **Kimi Code 安装入口解析协议**：Kimi Code 官方技能契约提供正文占位符 `${KIMI_SKILL_DIR}`，宿主在向 Agent 发送正文前会将其展开为当前 `SKILL.md` 所在目录的绝对路径。必须把展开后的字面量作为当前技能目录的唯一权威输入，记为 `SKILL_DIR`。

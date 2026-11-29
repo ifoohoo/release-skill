@@ -1,12 +1,12 @@
 ---
 name: release-help
-description: "Discoverable entry point for release-skill: dependency and environment checks, capability overview, minimal examples, read-only diagnosis, dry-run guidance, and failure triage"
+description: "release-skill 入口：依赖与环境检查、能力总览、最短示例、只读诊断分流、dry-run 指引与故障分诊"
 ---
 
-> **Antigravity 安装入口解析协议**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。
+> **Antigravity 安装入口解析协议（适用于 Antigravity `AGY` 与 DeepSeek Harness `DSH` 等独立技能目录宿主）**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。
 > `SKILL_FILE` 不是环境变量；禁止从工作目录、可执行搜索路径、源码仓库或 shell 调用上下文猜测。若宿主未提供该绝对路径，立即停止并报告安装定位失败。
 > 对 `SKILL_FILE` 执行 `realpath`，取其目录向上两级得到 `PLUGIN_ROOT`；校验真实技能路径匹配 `PLUGIN_ROOT/skills/*/SKILL.md` 且仍位于插件根内（路径包含检查）。
-> 校验 `PLUGIN_ROOT/plugin.json` 是根内的普通文件，且名称为 `release-skill`；清单缺失或不一致时停止。Antigravity 不保证注入插件根变量。
+> 校验 `PLUGIN_ROOT/plugin.json` 是根内的普通文件，且名称为 `release-skill`；清单缺失或不一致时停止。Antigravity（`AGY`）与 DeepSeek Harness（`DSH`）等独立技能目录宿主均不保证注入插件根变量，统一从 `SKILL_FILE` 经 `realpath` 向上两级定位 `PLUGIN_ROOT`。
 > 令 `RELEASE_SKILL_ENTRY=PLUGIN_ROOT/bin/release-skill.mjs`，对入口执行 `realpath` containment、`lstat` 非符号链接且为普通文件校验。
 > 令 `RELEASE_SKILL_LOCAL_FINISH_ENTRY=PLUGIN_ROOT/bin/release-skill-local-finish.mjs`，对入口执行 `realpath` containment、`lstat` 非符号链接且为普通文件校验。
 > 每一次 shell 工具调用都必须在同一个调用中用上述已验证绝对值设置 `RELEASE_SKILL_ENTRY` 与 `RELEASE_SKILL_LOCAL_FINISH_ENTRY`，然后执行 `node "$RELEASE_SKILL_ENTRY" ...` 或 `node "$RELEASE_SKILL_LOCAL_FINISH_ENTRY" ...`；不得依赖前一次 shell 的变量。
@@ -46,7 +46,7 @@ description: "Discoverable entry point for release-skill: dependency and environ
 
 治理诊断只运行 `release-skill` 自身的只读检查，不调用目标 Skill、业务脚本、构建、钩子或发布动作；`prepare`、`verify`、`release-finish` 不充当静态治理入口。当用户要求实际接入或发布时，将已有授权带入对应原业务入口，各入口继续严格执行各自的确认、副作用披露与状态机规则。
 
-## 0.11.1 能力与证据边界
+## 0.11.2 能力与证据边界
 
 - **四类工程材料边界**：项目配置区分公开正式资源（`publicFiles`：`sourceScope`、`from`、`to`、`mode`）、必需运行文件（`requiredPublicFiles`，须被同单元 `publicFiles[].to` 精确覆盖）、私有正式设计稿与非正式运行记录。公开不等于正式；私有内容由 `forbiddenPaths` 与 `forbiddenContentPatterns` 拦截，严禁写入 `publicFiles`。npm 载荷由 `package.json.files`、入口静态闭包与映射共同约束；`delivery.include` / `delivery.exclude` 只选宿主，不剔除必需运行文件。详见 [项目配置规范](https://github.com/ifoohoo/release-skill/blob/release-skill-v0.10.5/references/02-project-config.md) 与 `release-prepare`。
 - **接入与工作流路由**：首次 `release-setup` 遇已有配置（`ALREADY_CONFIGURED` / `CONFIG_EXISTS`）绝不覆盖；增量调整先跑 `route`，纯配置走 `prepare --workflow config`，代码或混合改动走完整流程。底层绑定 Foundation 0.39.2 精确版本，单向核验 `--audit-conclusion` 与 `--eval-conclusion`（默认最低准入等级 `B`）。`REQUIRED_PUBLIC_FILE_MISSING` 仅由 `setup --assess-adoption` 报告，普通 `assess` 与 `prepare` 保持原生错误码（`PUBLIC_FILE_MISSING` / `CONFIG_INVALID`）。

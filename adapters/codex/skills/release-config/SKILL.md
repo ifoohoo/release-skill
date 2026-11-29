@@ -1,6 +1,6 @@
 ---
 name: release-config
-description: "Config-only workflow profile: route confirms config-only diff, assess with schema validation, prepare --workflow config (code-class gates trimmed), workflowDecision records publish path (public bytes unchanged → no publish path; changed → lightchain prepare→approve→publish→verify)"
+description: "仅配置变更工作流：经 route 确认纯配置差异后执行 Schema 校验与 prepare --workflow config（裁剪代码类门禁），按 workflowDecision 记录发布路径（公开字节未变则无发布路径；变化或不可判定走 approve → publish → verify）"
 ---
 
 > **Codex 安装入口解析协议**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。

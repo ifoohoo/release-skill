@@ -1,6 +1,6 @@
 ---
 name: release-docs
-description: "Docs-only workflow profile: route confirms docs-only diff, style-guard gates (check-style.mjs file paths), render-public-site --check drift scan, docs refresh rehearsal → binder write, prepare --workflow docs (code-class gates trimmed), approve/publish/verify with consumer-verify preserved"
+description: "仅文档变更工作流：经 route 确认纯文档差异后执行 style-guard 检查与站点渲染漂移扫描，先演练再写入文档刷新，运行 prepare --workflow docs（裁剪代码类门禁）并完成 approve → publish → verify"
 ---
 
 > **Codex 安装入口解析协议**：在调用 CLI 前，Agent 必须从宿主当前已加载技能的元数据中取得本 `SKILL.md` 的实际绝对路径，并将该字面量记为 `SKILL_FILE`。
@@ -14,7 +14,7 @@ description: "Docs-only workflow profile: route confirms docs-only diff, style-g
 
 ## 触发
 
-用户发起纯文档变更的发布流程，涉及 `docs/public/site/`、`README*`、`CHANGELOG`、`release-notes/` 等文件的修改，且无代码、配置或 marketplace 变更。
+用户发起纯文档变更的发布流程，涉及 `docs/public/site`、`README*`、`CHANGELOG`、`release-notes` 等文件的修改，且无代码、配置或 marketplace 变更。
 
 ## 当前状态
 

@@ -1,13 +1,13 @@
 ---
 name: release-docs
-description: "Docs-only workflow profile: route confirms docs-only diff, style-guard gates (check-style.mjs file paths), render-public-site --check drift scan, docs refresh rehearsal → binder write, prepare --workflow docs (code-class gates trimmed), approve/publish/verify with consumer-verify preserved"
+description: "仅文档变更工作流：经 route 确认纯文档差异后执行 style-guard 检查与站点渲染漂移扫描，先演练再写入文档刷新，运行 prepare --workflow docs（裁剪代码类门禁）并完成 approve → publish → verify"
 ---
 
 # release-docs
 
 ## 触发
 
-用户发起纯文档变更的发布流程，涉及 `docs/public/site/`、`README*`、`CHANGELOG`、`release-notes/` 等文件的修改，且无代码、配置或 marketplace 变更。
+用户发起纯文档变更的发布流程，涉及 `docs/public/site`、`README*`、`CHANGELOG`、`release-notes` 等文件的修改，且无代码、配置或 marketplace 变更。
 
 ## 当前状态
 

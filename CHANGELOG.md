@@ -1,5 +1,25 @@
 # Changelog
 
+<!-- release-skill:changelog:start version=0.11.2 locale=en baseline=sha256:88993fb35dec5d7bc7c530536900e7af83f17ef1d3aa4de9f83c5b0b508ac070 -->
+## [0.11.2] - 2026-11-30
+
+0.11.2 standardizes all 11 SKILL.md entries with clear Chinese descriptions, complete 4-question structure, and multi-host P1 neutrality covering Antigravity (AGY) and DeepSeek Harness (DSH), updates the Antigravity/DSH adapter preamble, and completes Stage 4 self-bootstrap artifact traceability. Foundation dependencies remain pinned to 0.39.2. This description is not evidence of publication, real-host acceptance, consumer installation verification, or independent acceptance.
+
+### Security
+
+- Preserved host-agnostic realpath containment, lstat regular-file checks, and Foundation 0.39.2 resource-binding verification across all adapter projections. The inherited Skill Family Hub remains the unified marketplace; GitHub Git Data API with compare-and-swap binds updates to the observed branch head, and partial publication is never rolled back or force-pushed.
+
+### Changed
+
+- Translated the remaining 7 Skill frontmatter descriptions into clear Chinese, aligned all 11 Skill entries with 4-question structure signals, and expanded release-prepare P1 method-selection wording across codex, claude-code, antigravity, and deepseek-harness (dsh).
+- Updated the generated adapters/antigravity Skill preamble to explicitly document both Antigravity (AGY) and standalone skill-directory hosts such as DeepSeek Harness (DSH) resolving SKILL_FILE two levels up to PLUGIN_ROOT.
+
+### Upgrade Notes
+
+Run prepare with 0.11.2 to create a new candidate and provide a new test result file. Preserve previous candidates, results, approvals and run records; do not edit their writerVersion. The release-skill standalone marketplace is deprecated; use ifoohoo/skill-family-hub with plugin id release-skill@skill-family-hub instead. The unified marketplace does not replace GitHub Release or npm distribution.
+<!-- release-skill:changelog:end version=0.11.2 locale=en -->
+
+
 <!-- release-skill:changelog:start version=0.11.1 locale=en baseline=sha256:195bf78fab96980c02fccfbc0dde6c0db144c34289efe27e4f14b2aac17e4320 -->
 ## [0.11.1] - 2026-11-29
 
